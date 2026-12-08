@@ -1,0 +1,94 @@
+{
+  "name": "김수현",
+  "focus": "통계 모델링 · 데이터 분석",
+  "intro": "임상데이터를 SAS로 처리하고, 농식품 분야 데이터 분석과 API 수집 자동화 업무를 했습니다. 고려대학교 대학원에서 수리통계학을 공부하며 집단별 분포 변화를 고려한 회귀모형을 연구하고 있습니다.",
+  "employers": [
+    {
+      "name": "에이데이타",
+      "role": "기술연구소 · 데이터 분석가",
+      "start": "2023-08-09",
+      "end": "2024-04-30",
+      "summary": "농식품 분야의 데이터 분석과 대시보드 개발, API 수집·적재 자동화 솔루션 개선을 맡았습니다.",
+      "projects": [
+        {
+          "title": "농식품 전자상거래 데이터 분석",
+          "duties": [
+            "B2B·B2C·경매 데이터를 활용할 분석 과제를 발굴하고, 분석에 필요한 데이터 구조를 검토했습니다.",
+            "Spotfire 대시보드를 설계하고 개발했습니다."
+          ],
+          "tools": "Linux, Oracle SQL, Spotfire, FineReport, JavaScript"
+        },
+        {
+          "title": "농업 정보 웹사이트 고도화",
+          "duties": [
+            "이용자 데이터를 분석하고 웹사이트 기능 개선에 참여했습니다.",
+            "웹 로그 수집·분석과 마케팅 DM 구축을 맡았습니다."
+          ],
+          "tools": "PostgreSQL, R, Python, JavaScript, Java, Linux"
+        },
+        {
+          "title": "API 수집·적재 자동화 솔루션 고도화",
+          "duties": [
+            "API와 서버 로그를 분석하고 수집 현황을 확인하는 모니터링 대시보드를 기획·개발했습니다.",
+            "사용자 편의 기능을 기획했습니다."
+          ],
+          "tools": "R, Python, PostgreSQL, JavaScript"
+        }
+      ]
+    },
+    {
+      "name": "엘에스케이글로벌파마서비스",
+      "role": "STAT부서 STAT3팀 · STAT 인턴",
+      "start": "2023-02-01",
+      "end": "2023-07-31",
+      "summary": "임상데이터 전처리와 분석을 위한 SAS 프로그래밍을 맡았습니다.",
+      "duties": [
+        "CDISC 표준에 따라 SDTM·ADaM 데이터셋을 생성하고 검증했습니다.",
+        "Define.xml 작성과 XML 데이터 검증에 참여했습니다.",
+        "반복 업무를 줄이기 위한 SAS Macro를 개발했습니다."
+      ],
+      "tools": "SAS, Excel VBA, JavaScript"
+    }
+  ],
+  "education": [
+    {
+      "name": "고려대학교 대학원",
+      "degree": "통계학과 수리통계학전공 · 석사과정",
+      "period": "2025.03 입학",
+      "research": "Cluster-wise Wasserstein Distributionally Robust Regression"
+    },
+    {
+      "name": "고려대학교 세종캠퍼스",
+      "degree": "경제통계학부 국가통계전공 · 통계학사",
+      "period": "2018.03–2023.08"
+    }
+  ],
+  "research": [
+    {
+      "title": "Vector Generalized Additive Models for Extreme Rainfall Data Analysis: A case study in South Korea",
+      "type": "학술지 게재 논문 · 공동저자",
+      "detail": "Journal of the Korean Data Analysis Society, 25(5), 1595–1607, 2023.10.",
+      "url": "https://doi.org/10.37727/jkdas.2023.25.5.1595",
+      "link": "DOI"
+    },
+    {
+      "title": "API 기반 데이터 수집 장치, 및 방법",
+      "type": "공개특허 · 공동발명자",
+      "detail": "주식회사 에이데이타 출원 · 공개번호 10-2025-0171788 · 2025.12 공개"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "빅데이터분석기사",
+      "date": "2026.07"
+    },
+    {
+      "title": "SAS Certified Professional: Advanced Programming Using SAS 9.4",
+      "date": "2022.01"
+    },
+    {
+      "title": "SAS Certified Specialist: Base Programming Using SAS 9.4",
+      "date": "2019.07"
+    }
+  ]
+}

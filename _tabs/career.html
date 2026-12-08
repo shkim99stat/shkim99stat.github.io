@@ -1,0 +1,79 @@
+---
+layout: page
+title: career
+icon: fas fa-briefcase
+order: -3
+permalink: /career/
+description: 김수현의 경력 상세, 학력, 논문·특허, 자격입니다.
+---
+
+{% assign career = site.data.career %}
+<div class="career-document">
+  <nav class="career-actions" aria-label="경력기술서 목차">
+    <a href="#experience">경력</a>
+    <a href="#education">학력</a>
+    <a href="#research">논문·특허</a>
+    <a href="#certifications">자격</a>
+  </nav>
+  <section class="career-section" aria-labelledby="experience">
+    <h2 id="experience">경력</h2>
+    {% for employer in career.employers %}
+      <article class="career-entry">
+        <div class="career-entry-heading">
+          <h3>{{ employer.name | escape }}</h3>
+          <span class="career-date"><time datetime="{{ employer.start }}">{{ employer.start | replace: '-', '.' }}</time>–<time datetime="{{ employer.end }}">{{ employer.end | replace: '-', '.' }}</time></span>
+        </div>
+        <p class="career-role">{{ employer.role | escape }}</p>
+        <p>{{ employer.summary | escape }}</p>
+        {% if employer.projects %}
+          {% for project in employer.projects %}
+            <h4>{{ forloop.index }}. {{ project.title | escape }}</h4>
+            <ul>
+              {% for duty in project.duties %}<li>{{ duty | escape }}</li>{% endfor %}
+              <li><strong>사용 기술</strong> · {{ project.tools | escape }}</li>
+            </ul>
+          {% endfor %}
+        {% else %}
+          <ul>
+            {% for duty in employer.duties %}<li>{{ duty | escape }}</li>{% endfor %}
+            <li><strong>사용 기술</strong> · {{ employer.tools | escape }}</li>
+          </ul>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="career-section" aria-labelledby="education">
+    <h2 id="education">학력</h2>
+    {% for education in career.education %}
+      <article class="career-entry">
+        <div class="career-entry-heading">
+          <h3>{{ education.name | escape }}</h3>
+          <span class="career-date">{{ education.period | escape }}</span>
+        </div>
+        <p class="career-role">{{ education.degree | escape }}</p>
+        {% if education.research %}<p><strong>연구 주제</strong> · {{ education.research | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="career-section" aria-labelledby="research">
+    <h2 id="research">논문·특허</h2>
+    {% for item in career.research %}
+      <article class="career-entry">
+        <p class="career-role">{{ item.type | escape }}</p>
+        <h3>{{ item.title | escape }}</h3>
+        <p>{{ item.detail | escape }}{% if item.url %} <a href="{{ item.url | escape }}">{{ item.link | escape }}</a>{% endif %}</p>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="career-section" aria-labelledby="certifications">
+    <h2 id="certifications">자격</h2>
+    <ul class="career-qualifications">
+      {% for credential in career.certifications %}
+        <li><span>{{ credential.title | escape }}</span><span class="career-date">{{ credential.date | escape }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

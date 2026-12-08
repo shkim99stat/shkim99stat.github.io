@@ -16,6 +16,9 @@ tabs:
   archives: 아카이브
   about: 소개
   projects: 프로젝트
+  career: 경력기술서
+  portfolio: 포트폴리오
+  blog: 블로그
 
 # the text displayed in the search bar & search results
 search:

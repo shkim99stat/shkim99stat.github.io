@@ -1,0 +1,19 @@
+---
+layout: page
+title: blog
+icon: fas fa-book-open
+order: -1
+permalink: /blog/
+description: 생성형 AI, Efficient AI, Uncertainty Quantification, Probabilistic ML 공부 기록과 논문 리뷰입니다.
+---
+
+<p>생성형 AI, Efficient AI, Uncertainty Quantification, Probabilistic ML을 공부하며 남기는 기록입니다.</p>
+<div class="career-document">
+  {% for post in site.posts %}
+    <article class="career-entry">
+      <time class="career-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+    </article>
+  {% endfor %}
+</div>

@@ -1,4 +1,46 @@
 ---
-layout: home
-# Index page
+layout: page
+title: 김수현
+description: 통계 모델링과 데이터 분석을 공부하는 김수현의 이력, 경력기술서, 포트폴리오입니다.
 ---
+
+{% assign career = site.data.career %}
+<div class="career-home">
+  <p class="career-focus">{{ career.focus | escape }}</p>
+  <p class="career-intro">{{ career.intro | escape }}</p>
+  <nav class="career-actions" aria-label="이력 및 작업 링크">
+    <a class="career-action-primary" href="{{ '/career/' | relative_url }}">경력기술서</a>
+    <a href="{{ '/portfolio/' | relative_url }}">포트폴리오</a>
+    <a href="https://github.com/shkim99stat">GitHub</a>
+  </nav>
+
+  <section class="career-section" aria-labelledby="home-experience">
+    <h2 id="home-experience">경력</h2>
+    {% for employer in career.employers %}
+      <article class="career-entry">
+        <div class="career-entry-heading">
+          <h3>{{ employer.name | escape }}</h3>
+          <span class="career-date"><time datetime="{{ employer.start }}">{{ employer.start | replace: '-', '.' }}</time>–<time datetime="{{ employer.end }}">{{ employer.end | replace: '-', '.' }}</time></span>
+        </div>
+        <p class="career-role">{{ employer.role | escape }}</p>
+        <p>{{ employer.summary | escape }}</p>
+      </article>
+    {% endfor %}
+  </section>
+
+  <section class="career-section" aria-labelledby="home-education">
+    <h2 id="home-education">학력</h2>
+    {% for education in career.education %}
+      <article class="career-entry">
+        <div class="career-entry-heading">
+          <h3>{{ education.name | escape }}</h3>
+          <span class="career-date">{{ education.period | escape }}</span>
+        </div>
+        <p class="career-role">{{ education.degree | escape }}</p>
+        {% if education.research %}<p>{{ education.research | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
+
+  <p class="career-home-foot"><a href="{{ '/career/#research' | relative_url }}">논문과 특허</a><span aria-hidden="true">·</span><a href="{{ '/blog/' | relative_url }}">공부 기록과 논문 리뷰</a></p>
+</div>

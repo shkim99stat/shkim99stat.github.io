@@ -14,12 +14,12 @@ timezone: Asia/Seoul
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
 
-title: AI Study
+title: 김수현
 
-tagline: ""
+tagline: "데이터 사이언스 · 통계"
 
 description: >- # used by seo meta and the atom feed
-  생성형 AI, Efficient AI, Uncertainty Quantification, Probabilistic ML에 관한 한국어 공부 기록과 논문 리뷰.
+  김수현의 데이터 분석·통계 모델링 경력과 포트폴리오, 생성형 AI 및 확률적 머신러닝 공부 기록.
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -34,7 +34,7 @@ twitter:
 social:
   # Change to your full name.
   # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: shkim99stat
+  name: 김수현
   email:
   fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
   links:
@@ -181,6 +181,9 @@ collections:
   tabs:
     output: true
     sort_by: order
+  portfolio_cases:
+    output: true
+    permalink: /portfolio/:name/
 
 defaults:
   - scope:
@@ -203,6 +206,11 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+  - scope:
+      path: ""
+      type: portfolio_cases
+    values:
+      layout: page
 
 sass:
   style: compressed
