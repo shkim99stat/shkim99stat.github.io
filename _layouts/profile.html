@@ -11,30 +11,32 @@
   <link rel="stylesheet" href="{{ '/assets/css/profile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="profile-site">
+  {% assign profile = site.data.career %}
   <a class="skip-link" href="#main-content">본문 바로가기</a>
-  <header class="site-header">
-    <div class="site-wrap header-content">
-      <a class="site-brand" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span>{{ site.data.career.name | escape }}</span>
-      </a>
+  <div class="profile-columns">
+    <header class="profile-sidebar">
+      <div class="profile-identity">
+        <a class="profile-name" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>{{ profile.name | escape }}</a>
+        <img class="profile-avatar" src="{{ '/assets/img/avatar.svg' | relative_url }}" width="112" height="112" alt="">
+        <p class="profile-focus">{{ profile.focus | escape }}</p>
+      </div>
+      <p class="profile-bio">{{ profile.intro | escape }}</p>
       <nav class="site-nav" aria-label="주 메뉴">
         <a href="{{ '/career/' | relative_url }}" {% if page.url == '/career/' %}aria-current="page"{% endif %}>경력기술서</a>
         <a href="{{ '/portfolio/' | relative_url }}" {% if page.url contains '/portfolio/' %}aria-current="page"{% endif %}>포트폴리오</a>
         <a href="{{ '/blog/' | relative_url }}" {% if page.url == '/blog/' %}aria-current="page"{% endif %}>블로그</a>
+        <a href="https://github.com/shkim99stat">GitHub</a>
       </nav>
-      <a class="header-github" href="https://github.com/shkim99stat">GitHub</a>
+    </header>
+    <div class="profile-content">
+      <main id="main-content" tabindex="-1">
+        {{ content }}
+      </main>
+      <footer class="site-footer">
+        <p>© {{ site.time | date: '%Y' }} {{ profile.name | escape }}</p>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </footer>
     </div>
-  </header>
-  <main class="site-wrap site-main" id="main-content" tabindex="-1">
-    {{ content }}
-  </main>
-  <footer class="site-footer">
-    <div class="site-wrap footer-content">
-      <p>© {{ site.time | date: '%Y' }} {{ site.data.career.name | escape }}</p>
-      <a href="https://github.com/shkim99stat">GitHub</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </div>
-  </footer>
+  </div>
 </body>
 </html>

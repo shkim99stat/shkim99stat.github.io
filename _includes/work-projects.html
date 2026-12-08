@@ -1,0 +1,13 @@
+<div class="project-list">
+  {% for employer in site.data.career.employers %}
+    {% assign employer_index = forloop.index %}
+    {% for project in employer.projects %}
+      <article class="project-entry">
+        <h3><a href="{{ '/career/' | relative_url }}#work-project-{{ employer_index }}-{{ forloop.index }}">{{ project.title | escape }}</a></h3>
+        <p class="meta">{{ employer.name | escape }}</p>
+        <p>{{ project.duties | first | escape }}</p>
+        <p class="meta">{{ project.tools | escape }}</p>
+      </article>
+    {% endfor %}
+  {% endfor %}
+</div>

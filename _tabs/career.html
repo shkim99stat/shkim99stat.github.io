@@ -22,6 +22,7 @@ description: 김수현의 경력 상세, 학력, 논문·특허, 자격입니다
   <section class="career-section" aria-labelledby="experience">
     <h2 id="experience">경력</h2>
     {% for employer in career.employers %}
+      {% assign employer_index = forloop.index %}
       <article class="career-entry">
         <div class="career-entry-heading">
           <h3>{{ employer.name | escape }}</h3>
@@ -31,7 +32,7 @@ description: 김수현의 경력 상세, 학력, 논문·특허, 자격입니다
         <p>{{ employer.summary | escape }}</p>
         {% if employer.projects %}
           {% for project in employer.projects %}
-            <div class="career-project">
+            <div class="career-project" id="work-project-{{ employer_index }}-{{ forloop.index }}">
               <h4>{{ forloop.index }}. {{ project.title | escape }}</h4>
               <ul>
                 {% for duty in project.duties %}<li>{{ duty | escape }}</li>{% endfor %}
