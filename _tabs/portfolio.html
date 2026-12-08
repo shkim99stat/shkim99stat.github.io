@@ -1,25 +1,32 @@
 ---
-layout: page
-title: portfolio
+layout: profile
+title: 포트폴리오
 icon: fas fa-folder-open
 order: -2
 permalink: /portfolio/
 description: 데이터 분석과 모델링 프로젝트의 사례를 모으는 페이지입니다.
 ---
 
+<header class="page-intro">
+  <h1>포트폴리오</h1>
+  <p>데이터 분석과 모델링 프로젝트 사례를 모으는 공간입니다.</p>
+</header>
+
 {% assign cases = site.portfolio_cases | where_exp: "item", "item.published != false" | sort: "date" | reverse %}
 {% if cases.size > 0 %}
-<div class="career-document">
-  {% for item in cases %}
-    <article class="career-entry">
-      <h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2>
-      {% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
-    </article>
-  {% endfor %}
-</div>
+  <div class="card-grid">
+    {% for item in cases %}
+      <article class="surface">
+        {% if item.date %}<time class="meta" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%Y.%m.%d' }}</time>{% endif %}
+        <h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2>
+        {% if item.description %}<p>{{ item.description | escape }}</p>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
 {% else %}
-<div class="portfolio-empty">
-  <p>공개된 포트폴리오 사례가 아직 없습니다.</p>
-  <p><a href="{{ '/career/' | relative_url }}">경력기술서</a>에서 회사별 담당 업무와 연구 이력을 보실 수 있습니다.</p>
-</div>
+  <div class="surface portfolio-empty">
+    <h2>공개된 사례가 아직 없습니다</h2>
+    <p>회사별 담당 업무와 연구 이력은 경력기술서에서 보실 수 있습니다.</p>
+    <a class="button button-secondary" href="{{ '/career/' | relative_url }}">경력기술서</a>
+  </div>
 {% endif %}

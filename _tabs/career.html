@@ -1,6 +1,6 @@
 ---
-layout: page
-title: career
+layout: profile
+title: 경력기술서
 icon: fas fa-briefcase
 order: -3
 permalink: /career/
@@ -8,8 +8,12 @@ description: 김수현의 경력 상세, 학력, 논문·특허, 자격입니다
 ---
 
 {% assign career = site.data.career %}
+<header class="page-intro">
+  <h1>경력기술서</h1>
+  <p>회사별로 맡았던 업무와 사용 기술을 정리했습니다.</p>
+</header>
 <div class="career-document">
-  <nav class="career-actions" aria-label="경력기술서 목차">
+  <nav class="section-index" aria-label="경력기술서 목차">
     <a href="#experience">경력</a>
     <a href="#education">학력</a>
     <a href="#research">논문·특허</a>
@@ -27,11 +31,13 @@ description: 김수현의 경력 상세, 학력, 논문·특허, 자격입니다
         <p>{{ employer.summary | escape }}</p>
         {% if employer.projects %}
           {% for project in employer.projects %}
-            <h4>{{ forloop.index }}. {{ project.title | escape }}</h4>
-            <ul>
-              {% for duty in project.duties %}<li>{{ duty | escape }}</li>{% endfor %}
-              <li><strong>사용 기술</strong> · {{ project.tools | escape }}</li>
-            </ul>
+            <div class="career-project">
+              <h4>{{ forloop.index }}. {{ project.title | escape }}</h4>
+              <ul>
+                {% for duty in project.duties %}<li>{{ duty | escape }}</li>{% endfor %}
+                <li><strong>사용 기술</strong> · {{ project.tools | escape }}</li>
+              </ul>
+            </div>
           {% endfor %}
         {% else %}
           <ul>
